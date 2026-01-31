@@ -17,7 +17,7 @@ public class SymbolManager : MonoBehaviour
 {
     // Keeps track of symbols- identified by a subject id and specific id, can retrieve the correct sprite for a given symbol
     [SerializeField] List<Sprite> abstractSprites;
-    [SerializeField] List<Sprite> geometricSprites;
+    [SerializeField] List<Sprite> foodSprites;
     [SerializeField] List<Sprite> natureSprites;
     [SerializeField] List<Sprite> weatherSprites;
 
@@ -50,7 +50,7 @@ public class SymbolManager : MonoBehaviour
             break;
 
             case 1:
-            subject = geometricSprites;
+            subject = foodSprites;
             break;
 
             case 2:
