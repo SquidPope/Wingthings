@@ -1,13 +1,54 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum Expression {Happy, HUH, Neutral, What}
 public class Maskbird : MonoBehaviour
 {
     // Controls an npc's dialogue
     [SerializeField] List<SpriteRenderer> symbolRenderers;
     [SerializeField] Sprite dotsSprite;
 
+    //Expressions
+    Expression currentExpression;
+    [SerializeField] SpriteRenderer eyesRenderer;
+    [SerializeField] Sprite eyesHappy;
+    [SerializeField] Sprite eyesHUH;
+    [SerializeField] Sprite eyesNeutral;
+    [SerializeField] Sprite eyesWhat;
+    //ToDo: set sprite's x scale to -1 periodically to flip it?
+
     List<Symbol> targetPhrase; //The phrase we're looking for from the player- puzzle solution.
+
+    public Expression CurrentExpression
+    {
+        get { return currentExpression; }
+        set
+        {
+            currentExpression = value;
+            switch (currentExpression)
+            {
+                case Expression.Happy:
+                eyesRenderer.sprite = eyesHappy;
+                break;
+
+                case Expression.HUH:
+                eyesRenderer.sprite = eyesHUH;
+                break;
+
+                case Expression.Neutral:
+                eyesRenderer.sprite = eyesNeutral;
+                break;
+
+                case Expression.What:
+                eyesRenderer.sprite = eyesWhat;
+                break;
+
+                default:
+                eyesRenderer.sprite = eyesNeutral;
+                break;
+            }
+        }
+    }
 
     void Start()
     {
@@ -20,6 +61,7 @@ public class Maskbird : MonoBehaviour
         }
 
         targetPhrase = SymbolManager.Instance.GeneratePhrase(5); //ToDo: Start with 3 symbols then move to 5?
+        CurrentExpression = Expression.Neutral;
     }
 
     public void OnPhrase(Symbol[] phrase)
@@ -38,6 +80,7 @@ public class Maskbird : MonoBehaviour
                 if (phrase[i].specificId == targetPhrase[i].specificId)
                 {
                     //right subject, right symbol
+                    totalCorrect++;
                     Debug.Log($"{i} is right :)");
                     response[i] = phrase[i];
                 }
@@ -54,10 +97,20 @@ public class Maskbird : MonoBehaviour
                 //:(
                 //frustration++;
                 //return a "junk" character that should stand out to the player as wrong
+                totalCorrect--;
                 Debug.Log($"slot {i} is WRONG :(");
                 response[i].subjectId = -1;
             }
         }
+
+        if (totalCorrect == phrase.Length)
+            CurrentExpression = Expression.Happy;
+        else if (totalCorrect > 0)
+            CurrentExpression = Expression.HUH;
+        else if (totalCorrect == -phrase.Length)
+            CurrentExpression = Expression.What;
+        else
+            CurrentExpression = Expression.Neutral;
 
         DisplayResponse(response);
 
