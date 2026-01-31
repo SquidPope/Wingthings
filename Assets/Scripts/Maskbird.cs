@@ -33,25 +33,29 @@ public class Maskbird : MonoBehaviour
             Debug.Log($"checking slot {i}");
 
             response[i] = new Symbol(0, 0);
-            if (phrase[i] == targetPhrase[i])
+            if (phrase[i].subjectId == targetPhrase[i].subjectId)
             {
-                //Player put the right symbol in, repeat it back
-                totalCorrect++;
-                response[i] = phrase[i];
-            }
-            else if (phrase[i].subjectId == targetPhrase[i].subjectId)
-            {
-                //get something else in the subject and repeat that back (could be the target symbol, should never be what the player put in)
-                response[i].subjectId = phrase[i].subjectId;
-                response[i].specificId = SymbolManager.Instance.GetRandomSymbolForSubject(phrase[i].subjectId, phrase[i].specificId); //Should prevent it giving a matching symbol if it's wrong.
+                if (phrase[i].specificId == targetPhrase[i].specificId)
+                {
+                    //right subject, right symbol
+                    Debug.Log($"{i} is right :)");
+                    response[i] = phrase[i];
+                }
+                else
+                {
+                    //right subject, wrong symbol
+                    response[i].subjectId = phrase[i].subjectId;
+                    response[i].specificId = SymbolManager.Instance.GetRandomSymbolForSubject(phrase[i].subjectId, phrase[i].specificId); //Should prevent it giving a matching symbol if it's wrong.
+                }
             }
             else
             {
+                //wrong everything
                 //:(
                 //frustration++;
                 //return a "junk" character that should stand out to the player as wrong
                 Debug.Log($"slot {i} is WRONG :(");
-                response[i].subjectId = -1; //ToDo: make sure this doesn't break everything lol
+                response[i].subjectId = -1;
             }
         }
 
