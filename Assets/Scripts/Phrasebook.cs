@@ -6,37 +6,42 @@ public class Phrasebook : MonoBehaviour
 {
     // Tracks the player's inputs, ideally should have a log of recent interactions
     [SerializeField] List<Image> inputImages;
+    [SerializeField] Maskbird birb; //Eventually we'll get the current bird from a manager when there are multiple
+
+    Symbol[] currentPhrase;
 
     int inputId = 0; //current digit being entered
 
-    Symbol lastPressed;
-
     void Start()
     {
-        lastPressed = new Symbol(0, 0);
+        currentPhrase = new Symbol[inputImages.Count];
     }
 
     public void OnSymbolButtonPush(int id)
     {
         //get symbol based on id
-        lastPressed.subjectId = id / 10; //10s digit is subject
-        lastPressed.specificId = id % 10; //1s digit is specific symbol
+        int subjectId = id / 10; //10s digit is subject
+        int specificId = id % 10; //1s digit is specific symbol
+
+        currentPhrase[inputId] = new Symbol(subjectId, specificId);
 
         UpdateDisplay();
+    }
+
+    public void OnInputButtonPush(int id)
+    {
+        //ToDo: highlight the input so the player knows which one they're changing
+        inputId = id;
     }
 
     public void OnAskPush()
     {
         //ToDo: Submit the current phrase to the maskbird so it can respond
-        Debug.Log("???");
+        birb.OnPhrase(currentPhrase);
     }
 
     void UpdateDisplay()
     {
-        inputImages[inputId].sprite = SymbolManager.Instance.GetSpriteForSymbol(lastPressed);
-
-        inputId++;
-        if (inputId >= inputImages.Count) //Cycles around- might get tedious if we're trying to change a specific symbol...
-            inputId = 0;
+        inputImages[inputId].sprite = SymbolManager.Instance.GetSpriteForSymbol(currentPhrase[inputId]);
     }
 }

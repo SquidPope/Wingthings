@@ -8,7 +8,7 @@ public class Maskbird : MonoBehaviour
     [SerializeField] List<SpriteRenderer> symbolRenderers;
     [SerializeField] Sprite dotsSprite;
 
-    List<Symbol> targetPhrase; //
+    List<Symbol> targetPhrase; //The phrase we're looking for from the player- puzzle solution.
 
     void Start()
     {
@@ -23,26 +23,18 @@ public class Maskbird : MonoBehaviour
         targetPhrase = SymbolManager.Instance.GeneratePhrase(3); //ToDo: second target phrase that is this but with two new symbols
     }
 
-    void OnPhrase(List<Symbol> phrase) //ToDo: should be a listener hooked into the phrasebook- will take an argument that is the phrase being presented (List<Symbol>)
+    public void OnPhrase(Symbol[] phrase)
     {
-        //For now, display the target phrase - checking symbol display
+        //For now, display the recieved phrase- testing
 
         for(int i = 0; i < symbolRenderers.Count; i++)
         {
             symbolRenderers[i].gameObject.SetActive(true);
 
-            if (i < phrase.Count)
+            if (i < phrase.Length)
                 symbolRenderers[i].sprite = SymbolManager.Instance.GetSpriteForSymbol(phrase[i]);
             else
                 symbolRenderers[i].gameObject.SetActive(false);
-        }
-    }
-
-    void Update()
-    {
-        if (InputSystem.actions.FindAction("Attack").ReadValue<float>() != 0f)
-        {
-            OnPhrase(targetPhrase);
         }
     }
 }
