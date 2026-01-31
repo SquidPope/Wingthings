@@ -2,15 +2,8 @@ using UnityEngine;
 
 public class MaskbirdManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    // Stores the states of multiple distinct maskbirds
+    //A maskbird should have its mask and whether its puzzle is complete or not
+    //clear entries when swapping birds
+    //make it hard to accidentally click away from the current puzzle, progress is not saved if incomplete currently
 }
