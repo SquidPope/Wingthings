@@ -22,8 +22,7 @@ public class SymbolManager : MonoBehaviour
     [SerializeField] List<Sprite> weatherSprites;
 
     [SerializeField] List<Sprite> generalSprites; //These don't count as puzzle symbols, they're mostly just ? and ...
-
-
+    [SerializeField] List<Sprite> whatSprites;
 
     static SymbolManager instance;
     public static SymbolManager Instance
@@ -62,7 +61,7 @@ public class SymbolManager : MonoBehaviour
             break;
 
             default:
-            subject = abstractSprites;
+            subject = whatSprites;
             break;
         }
 
@@ -70,6 +69,22 @@ public class SymbolManager : MonoBehaviour
     }
 
     public Sprite GetSpriteForSymbol(Symbol symbol) { return GetSubject(symbol.subjectId)[symbol.specificId]; }
+    public int GetRandomSymbolForSubject(int subjectId) { return Random.Range(0, GetSubject(subjectId).Count); }
+    public int GetRandomSymbolForSubject(int subjectId, int specificToAvoid)
+    {
+        List<Sprite> subject = GetSubject(subjectId);
+        int specific = Random.Range(0, subject.Count);
+        if (specific == specificToAvoid)
+        {
+            specific++;
+            if (specific >= subject.Count)
+                specific = specificToAvoid - 1;
+        }
+
+        return specific;
+    }
+    
+    public Sprite GetConfusion() { return whatSprites[Random.Range(0, whatSprites.Count)]; }
 
     public List<Symbol> GeneratePhrase(int length) //ToDo: ensure the phrase is never all the same symbol? prevent duplicates altogether?
     {

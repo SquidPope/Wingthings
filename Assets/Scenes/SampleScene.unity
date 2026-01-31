@@ -312,7 +312,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: fbfa3ecbfe87a7a4b8719c7929ea6870, type: 3}
   - {fileID: 21300000, guid: e7930277c519e2445b4b2d2874f8df6a, type: 3}
   - {fileID: 21300000, guid: d9b444e184dcdc74ba94312cc330f336, type: 3}
-  - {fileID: 21300000, guid: f350f098ac3a7484abf4508ea6da3b7e, type: 3}
+  - {fileID: 21300000, guid: a5f4e45dcd7afae4485f4f4d0dc8d234, type: 3}
   - {fileID: 21300000, guid: b35d9df06ac519d47ad2cce9819fa791, type: 3}
   natureSprites:
   - {fileID: 21300000, guid: 571b0ff0a4cf6794c89b6f76ac5153d0, type: 3}
@@ -326,7 +326,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: cd00f029ffe3eb84eadd6f6358d7de43, type: 3}
   - {fileID: 21300000, guid: d140e646ba5255f459a16173c0914c8e, type: 3}
   - {fileID: 21300000, guid: a4d3ff81536abbe459b3808e2e421d06, type: 3}
-  generalSprites: []
+  generalSprites:
+  - {fileID: 21300000, guid: be4a194c65bd2a64c9a77f9af23353f2, type: 3}
+  - {fileID: 21300000, guid: 8415504bdd60cc44684812f610b485e9, type: 3}
+  whatSprites:
+  - {fileID: 21300000, guid: ffa11be6597b63748ae1a9d5f4530242, type: 3}
+  - {fileID: 21300000, guid: 67ee0a1bfb37c5b46ab50b5e0830a83c, type: 3}
+  - {fileID: 21300000, guid: 217fd35d79d15ff4ea46c1ab0107d744, type: 3}
 --- !u!4 &169756002
 Transform:
   m_ObjectHideFlags: 0
