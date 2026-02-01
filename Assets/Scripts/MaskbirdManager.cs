@@ -83,8 +83,11 @@ public class MaskbirdManager : MonoBehaviour
 
     public void CurrentBirdComplete()
     {
+        if (!birds[currentBirdId].isCompleted)
+            completedBirds++;
+
         birds[currentBirdId].isCompleted = true;
-        completedBirds++;
+        
         UpdateGoalMask();
     }
 

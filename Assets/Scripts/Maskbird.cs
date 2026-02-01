@@ -85,6 +85,14 @@ public class Maskbird : MonoBehaviour
             Debug.Log($"checking slot {i}");
 
             response[i] = new Symbol(0, 0);
+
+            if (phrase[i] == null) //If the symbol is still its initial null value, skip it
+            {
+                response[i].subjectId = -1;
+                totalCorrect--;
+                continue;
+            }
+
             if (phrase[i].subjectId == targetPhrase[i].subjectId)
             {
                 if (phrase[i].specificId == targetPhrase[i].specificId)
