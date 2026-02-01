@@ -960,19 +960,27 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 801a5486c8dae2442a33d5e5f78c6276, type: 3}
   - {fileID: 21300000, guid: 88702643582951e459467c11d4681e11, type: 3}
   - {fileID: 21300000, guid: 49dd5d88d1461bb4aa9dd693aea2fad6, type: 3}
+  - {fileID: 21300000, guid: 5ba78c4887ec8d245b2f0232892ef7bc, type: 3}
+  - {fileID: 21300000, guid: 3e9ae8d408c6c3e4fa734cbb7b5376b1, type: 3}
   edgeSprites:
   - {fileID: 21300000, guid: 07ef1a3fbb098054dbcd078a469839aa, type: 3}
   - {fileID: 21300000, guid: e8b7700269d8ec04599b263c7d1032e0, type: 3}
   - {fileID: 21300000, guid: 4eb55ed66cbbade4fbac3aed6716d0d8, type: 3}
   - {fileID: 21300000, guid: 424a5ffbad638f544b4aa6834d40dd1b, type: 3}
+  - {fileID: 21300000, guid: fd68d06434ec19d4b9e8c5b0e9adca83, type: 3}
+  - {fileID: 21300000, guid: d54a9e190c94fd6428b76d0b507a17e6, type: 3}
   overSprites:
   - {fileID: 21300000, guid: 6f6a53be423e0b14aa4ed7c48620124e, type: 3}
   - {fileID: 21300000, guid: 974e6a3aff955fd4a9685bd269426f59, type: 3}
   - {fileID: 21300000, guid: 5f3b85ed7bc9a6b44a984af5d5ef0e76, type: 3}
+  - {fileID: 21300000, guid: 564e1a00a699c1c4189e88868fedcf8d, type: 3}
+  - {fileID: 21300000, guid: 54bf543b56cda4b44849727c7d4729f3, type: 3}
   underSprites:
   - {fileID: 21300000, guid: e52288beafe91094e96b8ec9837445c2, type: 3}
   - {fileID: 21300000, guid: 17c7cafd55041054cb817548b2da4f8a, type: 3}
   - {fileID: 21300000, guid: 36382dd25d33dd747979081c59d38a69, type: 3}
+  - {fileID: 21300000, guid: d35b3386a12c8cb4281c1917d45fce75, type: 3}
+  - {fileID: 21300000, guid: c8071d28386c5bb49af38ff679b22b94, type: 3}
   baseRenderer: {fileID: 198192692}
   beakRenderer: {fileID: 288159592}
   edgeRenderer: {fileID: 1104612391}
@@ -5755,19 +5763,27 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 801a5486c8dae2442a33d5e5f78c6276, type: 3}
   - {fileID: 21300000, guid: 88702643582951e459467c11d4681e11, type: 3}
   - {fileID: 21300000, guid: 49dd5d88d1461bb4aa9dd693aea2fad6, type: 3}
+  - {fileID: 21300000, guid: 5ba78c4887ec8d245b2f0232892ef7bc, type: 3}
+  - {fileID: 21300000, guid: 3e9ae8d408c6c3e4fa734cbb7b5376b1, type: 3}
   edgeSprites:
   - {fileID: 21300000, guid: 07ef1a3fbb098054dbcd078a469839aa, type: 3}
   - {fileID: 21300000, guid: e8b7700269d8ec04599b263c7d1032e0, type: 3}
   - {fileID: 21300000, guid: 4eb55ed66cbbade4fbac3aed6716d0d8, type: 3}
   - {fileID: 21300000, guid: 424a5ffbad638f544b4aa6834d40dd1b, type: 3}
+  - {fileID: 21300000, guid: fd68d06434ec19d4b9e8c5b0e9adca83, type: 3}
+  - {fileID: 21300000, guid: d54a9e190c94fd6428b76d0b507a17e6, type: 3}
   overSprites:
   - {fileID: 21300000, guid: 6f6a53be423e0b14aa4ed7c48620124e, type: 3}
   - {fileID: 21300000, guid: 974e6a3aff955fd4a9685bd269426f59, type: 3}
   - {fileID: 21300000, guid: 5f3b85ed7bc9a6b44a984af5d5ef0e76, type: 3}
+  - {fileID: 21300000, guid: 564e1a00a699c1c4189e88868fedcf8d, type: 3}
+  - {fileID: 21300000, guid: 54bf543b56cda4b44849727c7d4729f3, type: 3}
   underSprites:
   - {fileID: 21300000, guid: e52288beafe91094e96b8ec9837445c2, type: 3}
   - {fileID: 21300000, guid: 17c7cafd55041054cb817548b2da4f8a, type: 3}
   - {fileID: 21300000, guid: 36382dd25d33dd747979081c59d38a69, type: 3}
+  - {fileID: 21300000, guid: d35b3386a12c8cb4281c1917d45fce75, type: 3}
+  - {fileID: 21300000, guid: c8071d28386c5bb49af38ff679b22b94, type: 3}
   baseRenderer: {fileID: 1055573155}
   beakRenderer: {fileID: 7841406}
   edgeRenderer: {fileID: 294517787}
