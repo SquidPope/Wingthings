@@ -60,8 +60,18 @@ public class Maskbird : MonoBehaviour
                 symbolRenderers[i].gameObject.SetActive(false);
         }
 
-        targetPhrase = SymbolManager.Instance.GeneratePhrase(5); //ToDo: Start with 3 symbols then move to 5?
         CurrentExpression = Expression.Neutral;
+    }
+
+    public void SetTargetPhrase(List<Symbol> phrase) { targetPhrase = phrase; }
+
+    public void DisplayTargetPhrase()
+    {
+        for(int i = 0; i < symbolRenderers.Count; i++)
+        {
+            symbolRenderers[i].gameObject.SetActive(true);
+            symbolRenderers[i].sprite = SymbolManager.Instance.GetSpriteForSymbol(targetPhrase[i]);
+        }
     }
 
     public void OnPhrase(Symbol[] phrase)
@@ -104,20 +114,36 @@ public class Maskbird : MonoBehaviour
         }
 
         if (totalCorrect == phrase.Length)
+        {
             CurrentExpression = Expression.Happy;
+            MaskbirdManager.Instance.CurrentBirdComplete();
+        }
         else if (totalCorrect > 0)
+        {
             CurrentExpression = Expression.HUH;
+        }
         else if (totalCorrect == -phrase.Length)
+        {
             CurrentExpression = Expression.What;
+        }
         else
+        {
             CurrentExpression = Expression.Neutral;
+        }
 
         DisplayResponse(response);
+    }
 
-        //ToDo: expressions for extra feedback
-        //if everything matches, :)
-        //count how much matches, if it's less than last time :(
-        //else :|
+    public void ClearResponse()
+    {
+        //For when we switch to an unfinished bird
+        foreach (SpriteRenderer renderer in symbolRenderers)
+        {
+            renderer.gameObject.SetActive(false);
+        }
+
+        symbolRenderers[0].gameObject.SetActive(true);
+        symbolRenderers[0].sprite = dotsSprite;
     }
 
     void DisplayResponse(Symbol[] response)

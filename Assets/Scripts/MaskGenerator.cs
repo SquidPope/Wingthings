@@ -21,6 +21,8 @@ public class MaskGenerator : MonoBehaviour
     [SerializeField] SpriteRenderer edgeRenderer;
     [SerializeField] SpriteRenderer overRenderer;
     [SerializeField] SpriteRenderer underRenderer;
+
+    
     
     //ToDo: we want to make sure we don't generate two identical masks
     public Mask GenerateMask() 
@@ -35,7 +37,7 @@ public class MaskGenerator : MonoBehaviour
         return mask;
     }
 
-    void DisplayMask(Mask mask)
+    public void DisplayMask(Mask mask)
     {
         if (mask.beakId == -1)
         {
@@ -76,10 +78,5 @@ public class MaskGenerator : MonoBehaviour
             underRenderer.gameObject.SetActive(true);
             underRenderer.sprite = underSprites[mask.underId];
         }
-    }
-
-    void Start()
-    {
-        DisplayMask(GenerateMask()); //Testing
     }
 }
