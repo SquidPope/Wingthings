@@ -17,6 +17,7 @@ public class MaskGenerator : MonoBehaviour
     [SerializeField] List<Sprite> overSprites;
     [SerializeField] List<Sprite> underSprites;
 
+    [SerializeField] SpriteRenderer baseRenderer;
     [SerializeField] SpriteRenderer beakRenderer;
     [SerializeField] SpriteRenderer edgeRenderer;
     [SerializeField] SpriteRenderer overRenderer;
@@ -35,6 +36,41 @@ public class MaskGenerator : MonoBehaviour
         mask.underId = Random.Range(0, underSprites.Count);
 
         return mask;
+    }
+
+    public void HideFeatures()
+    {
+        baseRenderer.gameObject.SetActive(false);
+        beakRenderer.gameObject.SetActive(false);
+        edgeRenderer.gameObject.SetActive(false);
+        overRenderer.gameObject.SetActive(false);
+        underRenderer.gameObject.SetActive(false);
+    }
+
+    public void DisplayMaskBase() { baseRenderer.gameObject.SetActive(true); }
+
+    public void DisplayMaskBeak(int beakId)
+    {
+        beakRenderer.gameObject.SetActive(true);
+        beakRenderer.sprite = beakSprites[beakId];
+    }
+
+    public void DisplayMaskEdge(int edgeId)
+    {
+        edgeRenderer.gameObject.SetActive(true);
+        edgeRenderer.sprite = edgeSprites[edgeId];
+    }
+
+    public void DisplayMaskOver(int overId)
+    {
+        overRenderer.gameObject.SetActive(true);
+        overRenderer.sprite = overSprites[overId];
+    }
+
+    public void DisplayMaskUnder(int underId)
+    {
+        underRenderer.gameObject.SetActive(true);
+        underRenderer.sprite = underSprites[underId];
     }
 
     public void DisplayMask(Mask mask)

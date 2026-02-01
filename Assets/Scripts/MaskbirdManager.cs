@@ -18,9 +18,14 @@ public class MaskbirdManager : MonoBehaviour
     [SerializeField] MaskGenerator maskGenerator;
     [SerializeField] Maskbird maskbird; //ToDo: should rename this to puzzle manager or something
 
+    [SerializeField] MaskGenerator goalMaskGenerator;
+
     List<Bird> birds;
     int totalBirds = 5; 
     int currentBirdId = 0;
+    int completedBirds = 0;
+
+    Mask goalMask;
 
     static MaskbirdManager instance;
     public static MaskbirdManager Instance
@@ -53,6 +58,8 @@ public class MaskbirdManager : MonoBehaviour
         }
 
         UpdateBirdSelection();
+        goalMask = goalMaskGenerator.GenerateMask();
+        goalMaskGenerator.HideFeatures();
     }
 
     public void OnLeftPush()
@@ -74,7 +81,46 @@ public class MaskbirdManager : MonoBehaviour
 
     }
 
-    public void CurrentBirdComplete() { birds[currentBirdId].isCompleted = true; }
+    public void CurrentBirdComplete()
+    {
+        birds[currentBirdId].isCompleted = true;
+        completedBirds++;
+        UpdateGoalMask();
+    }
+
+    void UpdateGoalMask()
+    {
+        //Should run once per completed puzzle, resulting in one new feature revealed.
+        switch (completedBirds)
+        {
+            case 0:
+            goalMaskGenerator.HideFeatures();
+            break;
+
+            case 1:
+            goalMaskGenerator.DisplayMaskBase();
+            break;
+
+            case 2:
+            goalMaskGenerator.DisplayMaskBeak(goalMask.beakId);
+            break;
+
+            case 3:
+            goalMaskGenerator.DisplayMaskOver(goalMask.overId);
+            break;
+
+            case 4:
+            goalMaskGenerator.DisplayMaskUnder(goalMask.underId);
+            break;
+
+            case 5:
+            goalMaskGenerator.DisplayMaskEdge(goalMask.edgeId);
+            break;
+
+            default:
+            break;
+        }
+    }
 
     void UpdateBirdSelection()
     {
