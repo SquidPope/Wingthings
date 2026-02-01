@@ -7,6 +7,7 @@ public class Phrasebook : MonoBehaviour
     // Tracks the player's inputs, ideally should have a log of recent interactions
     [SerializeField] List<Image> inputImages;
     [SerializeField] Maskbird birb; //Eventually we'll get the current bird from a manager when there are multiple
+    [SerializeField] GameObject seletionSymbol;
 
     Symbol[] currentPhrase;
 
@@ -15,6 +16,7 @@ public class Phrasebook : MonoBehaviour
     void Start()
     {
         currentPhrase = new Symbol[inputImages.Count];
+        seletionSymbol.gameObject.transform.position = inputImages[inputId].gameObject.transform.position;
     }
 
     public void OnSymbolButtonPush(int id)
@@ -32,6 +34,7 @@ public class Phrasebook : MonoBehaviour
     {
         //ToDo: highlight the input so the player knows which one they're changing
         inputId = id;
+        seletionSymbol.gameObject.transform.position = inputImages[inputId].gameObject.transform.position;
     }
 
     public void OnAskPush()
