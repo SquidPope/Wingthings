@@ -5,10 +5,12 @@ public class MainMenuController : MonoBehaviour
 {
     // Controls the game state on the main menu
     [SerializeField] GameObject howPanel;
+    [SerializeField] MaskGenerator maskGenerator;
 
     void Start()
     {
         howPanel.SetActive(false);
+        maskGenerator.DisplayMask(maskGenerator.GenerateMask());
     }
 
     public void OnPlayPush()
