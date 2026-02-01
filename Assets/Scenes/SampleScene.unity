@@ -450,7 +450,6 @@ GameObject:
   - component: {fileID: 126366769}
   - component: {fileID: 126366771}
   - component: {fileID: 126366770}
-  - component: {fileID: 126366772}
   m_Layer: 5
   m_Name: Selected
   m_TagString: Untagged
@@ -491,7 +490,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -515,18 +514,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 126366768}
   m_CullTransparentMesh: 1
---- !u!114 &126366772
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 126366768}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f43ad5d3c49d8dc46891b079750cad81, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SelectionSymbol
 --- !u!1 &131487149
 GameObject:
   m_ObjectHideFlags: 0
@@ -935,6 +922,7 @@ MonoBehaviour:
   - {fileID: 2090244335}
   - {fileID: 1745513450}
   birb: {fileID: 412331050}
+  seletionSymbol: {fileID: 126366768}
 --- !u!4 &200070752
 Transform:
   m_ObjectHideFlags: 0
@@ -7314,18 +7302,6 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 126366768}
-        m_TargetAssemblyTypeName: Phrasebook, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
